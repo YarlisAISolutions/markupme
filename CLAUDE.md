@@ -54,7 +54,6 @@ Other commands: `bun run lint` (Biome with fixes), `bun run dev`, `node packages
 
 ## Org process
 
-- **Work items** live in YCadence (https://ycadence.yarlis.com), not GitHub issues. Bugs, follow-ups and gaps go there.
+- **Work items** (bugs, follow-ups, gaps) are tracked in YCadence, not GitHub issues.
 - **Secrets** only through Yarlis Keep (`ykeep`). Never literals, `.env` files or log lines.
 - **End-to-end tests** live in `YarlisAISolutions/markupme-qa` (SDODS). Agents propose scenarios; a person accepts them. Run against `markupme serve examples --port 4321`.
-- **Announcements** go through Yarlis Relay; release and PR events are sent automatically by the org webhook.
