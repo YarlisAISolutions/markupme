@@ -43,7 +43,7 @@ No bundle sizes or benchmark numbers are given, because none were measured. Wher
 
 | Project | Architecture | Programming model | Plugin mechanism | Standards | Runtime | Security default | Licence | Notes |
 | ------- | ------------ | ----------------- | ---------------- | --------- | ------- | ---------------- | ------- | ----- |
-| react-markdown | remark to rehype to React elements (**G**) | `<Markdown remarkPlugins rehypePlugins components>` (**G**) | remark and rehype plugins; `components` map (**G**) | CommonMark; GFM with `remark-gfm` (**G**) | React (browser and server) (**G**) | Safe by default: raw HTML ignored unless `rehype-raw` is added; URL transform blocks unsafe protocols (**G**) | MIT (**G**) | Reference for the planned `@markupme/react`. |
+| react-markdown | remark to rehype to React elements (**G**) | `<Markdown remarkPlugins rehypePlugins components>` (**G**) | remark and rehype plugins; `components` map (**G**) | CommonMark; GFM with `remark-gfm` (**G**) | React (browser and server) (**G**) | Safe by default: raw HTML ignored unless `rehype-raw` is added; URL transform blocks unsafe protocols (**G**) | MIT (**G**) | Reference for `@markupme/react`. |
 | MDX | Markdown plus JSX compiled to JavaScript (**G**) | `@mdx-js/mdx` compile; runtime components (**G**) | remark, rehype and recma plugins (**G**) | Based on CommonMark via micromark, with MDX deviations (no indented code, HTML replaced by JSX) (**G**) | Build-time compile, runs anywhere JS runs (**G**) | Compiles to code: never safe for untrusted input (**G**) | MIT (**G**) | MarkupMe MDX output is planned and must keep execution off for untrusted documents. |
 | Docusaurus | React static site generator; MDX content (**G**) | Config file, docs and blog plugins, themes (**G**) | Plugins and swizzled theme components (**G**) | MDX (**G**) | Node build, static output (**G**) | Content is trusted code (MDX) (**G**) | MIT (**G**) | Full docs framework: versioning, i18n, search integrations (**G**). |
 | VitePress | Vue and Vite static site generator (**G**) | Markdown pages with Vue components (**G**) | markdown-it plugins; Vue theme (**G**) | markdown-it based (**G**) | Node build, static output (**G**) | Content is trusted (Vue in Markdown) (**G**) | MIT (**G**) | Shiki highlighting, `:::` containers, `[[toc]]` (**G**). Inspiration for MarkupMe's containers and TOC marker. |
@@ -97,7 +97,7 @@ Each item is built and tested in 0.1.0 unless marked otherwise.
 | --- | ---------- | ---- |
 | PDF and DOCX export | Pandoc | Phase 2. Meanwhile print the standalone HTML. |
 | MDX | MDX, Docusaurus, Nextra | Phase 2, with execution off for untrusted documents. |
-| Web studio, VS Code extension, React component | Milkdown, MDXEditor; VS Code built-in preview; react-markdown | In progress, Phase 1 (PR#2, PR#3). |
+| Web studio, VS Code extension, React component | Milkdown, MDXEditor; VS Code built-in preview; react-markdown | Built in Phase 1 (PR#3, PR#4); the studio is experimental. |
 | WYSIWYG editing | Milkdown, Tiptap, MDXEditor | Phase 2, after the spike in ADR 0007. |
 | Raw speed | marked, markdown-it are faster (**A**) | Not measured. Performance targets are in [NFR.md](../product/NFR.md). |
 | Byte-exact formatting preservation | Nobody in this list does it fully; Prettier is closest in output stability (**A**) | Normalized output with an honest round-trip report. |
