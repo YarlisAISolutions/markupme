@@ -6,7 +6,7 @@
 Each row links a requirement to the code that implements it, the vitest test that covers it, the SDODS scenario that covers it end to end, and its status.
 
 - **Test** is `file::describe › test name` from the real test files. Paths are under `packages/`.
-- **SDODS** is `Feature › Scenario` from `YarlisAISolutions/markupme-qa`, `projects/markupme/features/`. The feature files are listed in [SDODS scenarios](#sdods-scenarios). Last results: api 17/17 and ui 10/10 passed, locally and in GitHub Actions; `sdods lint --strict` clean.
+- **SDODS** is `Feature › Scenario` from `YarlisAISolutions/markupme-qa`, `projects/markupme/features/`. The feature files are listed in [SDODS scenarios](#sdods-scenarios). They run on every pull request in the `qa-smoke` CI job, which also runs `sdods lint --strict`.
 - **Status**:
   - **verified**: code, a passing unit test and a passing SDODS scenario.
   - **built**: code and a passing unit test (no end-to-end scenario, or not applicable).
@@ -154,15 +154,15 @@ Each row links a requirement to the code that implements it, the vitest test tha
 | NFR-032 | themes `src/css.ts` | none | Playground › The playground is accessible; Rendered pages › The page structure is accessible (axe-core, impact serious or worse; light theme) | verified for light theme; dark theme contrast not checked by axe |
 | NFR-040 | core, diagrams, cli | `core.test.ts::render html › is deterministic`; `diagrams.test.ts::providers › renders Blueprint to deterministic SVG` | none; CI `ci.yml` step "rendering is deterministic" (`diff -r` of two runs of render, ast and build) | built |
 | NFR-041 | core `src/serialize.ts`, cli `runToc` | `core.test.ts::serialize › keeps a TOC block idempotent`; `cli.test.ts::format and toc › inserts and refreshes a TOC idempotently` | none | built |
-| NFR-050 – NFR-051 | root `package.json`, CI | CI `ci.yml` runs on Node 22 and Bun 1.4.0 | none | built |
-| NFR-052 | core, highlight, diagrams, themes | grep for `node:` imports (manual, 2026-10-20) | Studio (planned; first browser use of the core) | built, not tested in a browser |
+| NFR-050 – NFR-051 | root `package.json`, CI | CI `ci.yml` runs on Node 24.22.1 and Bun 1.4.0 | none | built |
+| NFR-052 | core, highlight, diagrams, themes | grep for `node:` imports (manual, 2026-10-20) | MarkupMe Studio (the studio renders with the core in the browser) | built; browser use covered only through the studio |
 | NFR-062 | cli `src/io.ts` | `cli.test.ts::validate › emits GitHub annotations in Actions` | none | built |
 | NFR-080 | root scripts, `ci.yml` job `test` | CI | none | built |
 | NFR-082 | core `src/version.ts` | `core.test.ts::VERSION matches package.json` | Preview server health › Health reports ok with the product name and version | verified |
 
 ## SDODS scenarios
 
-Repository `YarlisAISolutions/markupme-qa` (PRs #1 and #2 merged), project `markupme`, environment `local` against `markupme serve examples --port 4321`. Custom steps for diagrams and the TOC live in `projects/markupme/pages/PreviewPage.ts` (`the page should show a rendered {string} diagram`, `the Mermaid diagram should finish rendering`, `the table of contents should link to {string}`). The suites run in this repository's `ci.yml` job `e2e` and in markupme-qa's own `e2e.yml` (also nightly), and `scripts/qa-gate.mjs` fails a run with fewer than 15 api or 10 ui scenarios.
+Repository `YarlisAISolutions/markupme-qa`, project `markupme`, environment `local` against `markupme serve examples --port 4321`. Custom steps for diagrams and the TOC live in `projects/markupme/pages/PreviewPage.ts` (`the page should show a rendered {string} diagram`, `the Mermaid diagram should finish rendering`, `the table of contents should link to {string}`). The suites run in this repository's `ci.yml` job `qa-smoke` (named `e2e` before MKP-4) and in markupme-qa's own `e2e.yml` (also nightly), and `scripts/qa-gate.mjs` fails a run with fewer than 15 api or 23 ui scenarios.
 
 | Feature file | Feature | Tags | Scenarios | Phase | Status |
 | ------------ | ------- | ---- | --------- | ----- | ------ |
@@ -171,7 +171,8 @@ Repository `YarlisAISolutions/markupme-qa` (PRs #1 and #2 merged), project `mark
 | `02-validate/validate-api.feature` | Validate and stats API | `@api @validate` | Broken links, skipped headings and missing alt text are reported; A clean document passes; Stats count words, headings, tasks and code languages | PR#1 | passing |
 | `03-playground/playground.feature` | Playground | `@ui @playground` (`@a11y`, `@dark`) | The playground loads with a rendered sample; Typing updates the preview; Problems show up as diagnostics; The playground is accessible; The theme toggle switches to dark mode | PR#1 | passing |
 | `04-pages/rendered-pages.feature` | Rendered pages | `@ui @pages` (`@diagrams`, `@security`, `@a11y`) | The kitchen sink renders every block type; Server-side and browser diagrams render; Raw HTML in the source is sanitized in the page; The page structure is accessible; In-page links navigate to their heading | PR#1 | passing |
-| `06-studio/studio.feature` | MarkupMe Studio | `@ui @studio` | Rendering with diagrams, live editing, outline, problems, sanitizing, view modes, command palette, accessibility, dark mode, export (9 scenarios) | PR#4 | built |
-| (to write) | VS Code extension, React component | n/a (extension and package tests) | Preview, diagnostics, export; React render without script | PR#3 | planned |
+| `05-site/static-site.feature` | Static documentation site | `@ui @regression @site` | The generated index lists every page; Pages have sidebar navigation and search; Diagrams render from the site's own assets; Site pages are accessible | PR#3 | passing |
+| `06-studio/studio.feature` | MarkupMe Studio | `@ui @studio` | Rendering with diagrams, live editing, outline, problems, sanitizing, view modes, command palette, accessibility, dark mode, export (9 scenarios) | PR#4 | passing |
+| none (outside SDODS) | VS Code extension, React component | n/a | Covered by the extension's end-to-end tests (`ci.yml` job `vscode-compat`) and the `@markupme/react` package tests | PR#3 | built |
 
 Gaps in end-to-end coverage today: HTTP 413, 404 and `BAD_JSON` errors; `/api/render` with `lint: true` (covered indirectly by the playground diagnostics scenario); math and emoji; dark-theme contrast; Kroki.

@@ -30,7 +30,7 @@ MarkupMe is a standards-first Markdown engine with one CLI, plus editor integrat
 | ------- | ----- | ---------------- |
 | Developer writing docs in a repo | Preview, lint in CI, keep TOCs fresh, diagrams next to text | CLI: `serve`, `validate`, `toc --check` |
 | Platform team rendering user content | Safe HTML from untrusted Markdown, stable API | `@markupme/core` `render()` |
-| Tech writer | A clean editor with live preview and export | Studio (in progress) |
+| Tech writer | A clean editor with live preview and export | Studio (built, experimental) |
 | VS Code user | Preview with diagrams, diagnostics in the editor | VS Code extension (built) |
 | React app developer | Render Markdown as components | `@markupme/react` (built) |
 | Yarlis product teams | One shared Markdown engine across products | All of the above |
@@ -57,9 +57,9 @@ MarkupMe is a standards-first Markdown engine with one CLI, plus editor integrat
 
 | Phase | Scope | Status |
 | ----- | ----- | ------ |
-| Phase 1, PR#1 | `@markupme/core`, `highlight`, `diagrams`, `themes`, `cli` (all commands, serve API), CI, SDODS api and ui suites in markupme-qa | Merged to `main`; 71 unit tests; SDODS api 17/17 and ui 10/10 pass in CI |
-| Phase 1, PR#4 | `apps/studio` (Vite + CodeMirror 6), SDODS Studio scenarios | Built |
-| Phase 1, PR#3 | `packages/vscode`, `packages/react` | In progress (`feat/vscode`) |
+| Phase 1, PR#1 | `@markupme/core`, `highlight`, `diagrams`, `themes`, `cli` (all commands, serve API), CI, SDODS api and ui suites in markupme-qa | Merged |
+| Phase 1, PR#3 | `packages/vscode`, `packages/react` | Merged; the extension is on the VS Code Marketplace and Open VSX |
+| Phase 1, PR#4 | `apps/studio` (Vite + CodeMirror 6), SDODS Studio scenarios | Merged (studio is experimental) |
 | Phase 2 | PDF, DOCX, MDX output; rich-text editing | Planned |
 
 ## Success metrics
