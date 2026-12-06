@@ -31,6 +31,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # a hung job stops here, not at the six-hour default
     env:
       MARKETPLACE: ${{ inputs.target == 'both' || inputs.target == 'marketplace' }}
       OPEN_VSX: ${{ inputs.target == 'both' || inputs.target == 'open-vsx' }}

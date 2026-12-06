@@ -30,6 +30,7 @@ jobs:
   qa-smoke:
     if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # a hung job stops here, not at the six-hour default
     permissions:
       contents: read
     steps:
@@ -43,6 +44,7 @@ jobs:
     if: vars.RELEASE_ENABLED == 'true'
     needs: qa-smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # per package
     strategy:
       # Dependency order: each package only depends on the ones before it.
       max-parallel: 1
@@ -122,6 +124,7 @@ jobs:
     if: vars.RELEASE_ENABLED == 'true'
     needs: qa-smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
