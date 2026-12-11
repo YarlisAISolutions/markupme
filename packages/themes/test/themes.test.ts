@@ -8,7 +8,10 @@ describe('wrapDocument', () => {
     expect(html).toContain('<meta name="viewport" content="width=device-width, initial-scale=1">')
     expect(html).toContain('<title>A &#60;b&#62; title</title>')
     expect(html).toContain('<main id="content"><article class="markupme">')
-    expect(html).toContain('aria-label="Toggle dark mode"')
+    // The accessible name starts with the visible text (WCAG 2.5.3, axe label-content-name-mismatch).
+    expect(html).toContain(
+      'aria-label="Theme: toggle dark mode" aria-pressed="false">Theme</button>',
+    )
     expect(html).toContain(runtimeScript)
   })
 

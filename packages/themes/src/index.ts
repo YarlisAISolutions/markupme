@@ -83,7 +83,7 @@ ${o.description ? `<meta name="description" content="${escapeHtml(o.description)
 ${o.extraCss ? `<style>${o.extraCss}</style>\n` : ''}${o.head ?? ''}
 </head>
 <body class="mm-page">
-<header class="mm-topbar"><a href="${escapeHtml(o.homeHref ?? './')}">${escapeHtml(o.siteName ?? title)}</a><button class="mm-theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">Theme</button></header>
+<header class="mm-topbar"><a href="${escapeHtml(o.homeHref ?? './')}">${escapeHtml(o.siteName ?? title)}</a><button class="mm-theme-toggle" type="button" aria-label="Theme: toggle dark mode" aria-pressed="false">Theme</button></header>
 <div class="mm-layout${sidebar ? ' mm-has-sidebar' : ''}">
 ${sidebar}<main id="content"><article class="markupme">
 ${o.body}

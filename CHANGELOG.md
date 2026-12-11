@@ -4,6 +4,10 @@ All notable changes to the `@markupme/*` packages. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- `@markupme/themes`: the page's theme button is now named "Theme: toggle dark mode", so its accessible name starts with its visible text "Theme" (WCAG 2.5.3; axe 4.14 reports `label-content-name-mismatch` on the old "Toggle dark mode" name).
+
 ## [0.2.0] - 2026-11-05
 
 First release from `main` after 0.1.1. It is a minor version because the experimental-subpath move below breaks 0.1.x consumers that import experimental exports from a package root. It also carries the 0.1.1 KaTeX fix (MKP-7). `release.yml` refuses to publish anything below 0.2.0 from `main` (MKP-8).
