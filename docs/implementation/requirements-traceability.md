@@ -162,7 +162,7 @@ Each row links a requirement to the code that implements it, the vitest test tha
 
 ## SDODS scenarios
 
-Repository `YarlisAISolutions/markupme-qa`, project `markupme`, environment `local` against `markupme serve examples --port 4321`. Custom steps for diagrams and the TOC live in `projects/markupme/pages/PreviewPage.ts` (`the page should show a rendered {string} diagram`, `the Mermaid diagram should finish rendering`, `the table of contents should link to {string}`). The suites run in this repository's `ci.yml` job `qa-smoke` (named `e2e` before MKP-4) and in markupme-qa's own `e2e.yml` (also nightly), and `scripts/qa-gate.mjs` fails a run with fewer than 15 api or 23 ui scenarios.
+Repository `YarlisAISolutions/markupme-qa`, project `markupme`, environment `local` against `markupme serve examples --port 4321`. Custom steps for diagrams and the TOC live in `projects/markupme/pages/PreviewPage.ts` (`the page should show a rendered {string} diagram`, `the Mermaid diagram should finish rendering`, `the table of contents should link to {string}`). The suites run in this repository's `ci.yml` job `qa-smoke` (named `e2e` before MKP-4) and in markupme-qa's own `e2e.yml` (also nightly), and `sdods run --min-scenarios` fails a run with fewer than 15 api or 23 ui scenarios.
 
 | Feature file | Feature | Tags | Scenarios | Phase | Status |
 | ------------ | ------- | ---- | --------- | ----- | ------ |
