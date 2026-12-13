@@ -3,7 +3,9 @@
 # cannot go out while the suites are red. The caller checks this repository out first.
 #
 # It runs `sdods lint`, then the whole api and ui suites (Chromium), which include every @smoke
-# scenario; `scripts/qa-gate.mjs` fails a run that is red or has too few scenarios.
+# scenario. `sdods run --min-scenarios <n> --fail-on-flaky` (SDODS 0.26.0) fails a run that is red,
+# flaky or has too few scenarios. While a markupme-qa ref still pins an older SDODS, its
+# `scripts/qa-gate.mjs` applies the same floor instead.
 name: markupme-qa suites
 description: Build markupme, serve the examples and run the markupme-qa SDODS suites against them.
 
@@ -49,11 +51,21 @@ runs:
     - name: sdods api
       shell: bash
       working-directory: qa
-      run: npx sdods run -p markupme -e local -l api --workers 2 && node scripts/qa-gate.mjs --suite api --min-scenarios 15
+      run: |
+        if [ -f scripts/qa-gate.mjs ]; then
+          npx sdods run -p markupme -e local -l api --workers 2 && node scripts/qa-gate.mjs --suite api --min-scenarios 15
+        else
+          npx sdods run -p markupme -e local -l api --workers 2 --min-scenarios 15 --fail-on-flaky
+        fi
     - name: sdods ui
       shell: bash
       working-directory: qa
-      run: npx sdods run -p markupme -e local -l ui -b chromium --workers 2 && node scripts/qa-gate.mjs --suite ui --min-scenarios 23
+      run: |
+        if [ -f scripts/qa-gate.mjs ]; then
+          npx sdods run -p markupme -e local -l ui -b chromium --workers 2 && node scripts/qa-gate.mjs --suite ui --min-scenarios 23
+        else
+          npx sdods run -p markupme -e local -l ui -b chromium --workers 2 --min-scenarios 23 --fail-on-flaky
+        fi
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       if: always()
       with:

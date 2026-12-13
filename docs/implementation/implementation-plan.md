@@ -23,7 +23,7 @@ Releases: 0.1.0 and 0.1.1 on 2026-11-03, 0.2.0 on 2026-11-05 (see [CHANGELOG](..
 | Workflow | What it does |
 | -------- | ------------ |
 | `ci.yml` job `test` | `bun run lint:check` (Biome CI), `build`, `type-check`, `test`; `validate examples --strict --check-diagrams`; determinism check (renders `examples` standalone, the kitchen-sink AST and a `build` twice, then `diff -r`); packages the VS Code extension; `npm pack --dry-run` for each package and a check that the packed packages install a patched KaTeX. Node 24.22.1, Bun 1.4.0. |
-| `ci.yml` job `qa-smoke` | The composite action `.github/actions/qa-smoke`: builds markupme, starts `markupme serve examples --port 4321`, checks out markupme-qa (`vars.QA_REF` or `main`), runs `sdods lint -p markupme --strict`, the api suite and the ui suite (Chromium, every `@smoke` scenario included), each followed by `scripts/qa-gate.mjs` with at least 15 api / 23 ui scenarios. Uploads the SDODS evidence. Named `e2e` before MKP-4. |
+| `ci.yml` job `qa-smoke` | The composite action `.github/actions/qa-smoke`: builds markupme, starts `markupme serve examples --port 4321`, checks out markupme-qa (`vars.QA_REF` or `main`), runs `sdods lint -p markupme --strict`, the api suite and the ui suite (Chromium, every `@smoke` scenario included), each run with `--min-scenarios` (at least 15 api / 23 ui scenarios) and `--fail-on-flaky`. Uploads the SDODS evidence. Named `e2e` before MKP-4. |
 | `ci.yml` job `vscode-compat` | The extension's end-to-end tests in a real VS Code: the oldest version `engines.vscode` allows and the latest stable. |
 | `ci.yml` job `gitleaks` | Secret scan of the full history. |
 | `security.yml` | OSV-Scanner dependency scan, on pull requests, pushes to `main` and weekly (Mondays 06:41 UTC). The org security suite is private, and a public repository cannot call it. |
@@ -61,7 +61,7 @@ MarkupMe work items use the `MKP` keys in YCadence. Phase 1 items were tracked i
 | R9 | Performance is too slow for live preview on large documents. | Medium | Medium | Targets in NFR-020 to NFR-024; add benchmarks; debounce in the playground (250 ms) and studio; caching for diagrams and highlighters. |
 | R10 | Rich-text editor cannot keep MarkupMe syntax. | Medium | Medium | Defer behind measurable criteria (ADR 0007); source mode stays the reference. |
 | R11 | The `@markupme` npm scope or the name is unavailable. | Low | High | Resolved: the `@markupme/*` packages are published under the scope (PRD open question 1). |
-| R12 | SDODS suite lags behind the API. | Medium | Medium | The `qa-smoke` job runs markupme-qa on every markupme pull request (paired branches via `vars.QA_REF`) and before every release; `qa-gate.mjs` fails a run with too few scenarios. |
+| R12 | SDODS suite lags behind the API. | Medium | Medium | The `qa-smoke` job runs markupme-qa on every markupme pull request (paired branches via `vars.QA_REF`) and before every release; `sdods run --min-scenarios` fails a run with too few scenarios. |
 | R13 | Browser use of the core is only partly tested. | Medium | Medium | The studio (PR#4) renders with the core in the browser and the Studio scenarios exercise it; add a grep check for `node:` imports in CI. |
 | R14 | The npm token leaks or expires. | Low | High | Rotated before the first publish (SDO-48, 0.1.0 published 2026-11-03); rotate on schedule with Yarlis Keep; `release.yml` uses provenance and can move to trusted publishing (`NPM_TRUSTED_PUBLISHING`). |
 
