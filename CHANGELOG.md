@@ -4,6 +4,14 @@ All notable changes to the `@markupme/*` packages. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+Patch release for all six `@markupme/*` packages. It validates npm trusted publishing (OIDC): `release.yml` publishes without the `NPM_TOKEN` secret when the repository variable `NPM_TRUSTED_PUBLISHING` is `true`. Beyond the fix below and the dependency updates merged since 0.2.0, there is no code change.
+
+### Changed
+
+- All six `@markupme/*` npm packages are 0.2.1 and pin each other at 0.2.1.
+
 ### Fixed
 
 - `@markupme/themes`: the page's theme button is now named "Theme: toggle dark mode", so its accessible name starts with its visible text "Theme" (WCAG 2.5.3; axe 4.14 reports `label-content-name-mismatch` on the old "Toggle dark mode" name).

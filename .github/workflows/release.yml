@@ -2,10 +2,13 @@ name: release
 
 # Publishes each @markupme/* package whose package.json carries a version npm doesn't have
 # yet, in dependency order. Bump versions in a PR; merging it publishes. Packages pin each
-# other exactly, so bump them together. Needs the NPM_TOKEN repository secret (written from
-# Yarlis Keep), or trusted publishing (OIDC) on npmjs.com with the repository variable
-# NPM_TRUSTED_PUBLISHING=true. Without either it skips with a notice. The repository is
-# public, so packages carry npm provenance. Every job runs only when the repository variable
+# other exactly, so bump them together. Publishes with npm trusted publishing (OIDC) when the
+# repository variable NPM_TRUSTED_PUBLISHING is 'true': each package's trusted publisher on
+# npmjs.com is YarlisAISolutions/markupme, workflow release.yml, no environment, and the
+# NPM_TOKEN secret is then not passed to any step, so npm cannot fall back to it. Otherwise it
+# uses the NPM_TOKEN repository secret (written from Yarlis Keep); setting the variable back to
+# 'false' is the rollback. Without either it skips with a notice. The repository is public, so
+# packages carry npm provenance. Every job runs only when the repository variable
 # RELEASE_ENABLED is 'true', so merging never publishes by surprise. Both publishing jobs need
 # `qa-smoke` (the markupme-qa SDODS suites, the same job as in ci.yml), so nothing is published
 # while those suites are red.
@@ -63,7 +66,8 @@ jobs:
           bun-version: 1.4.0
       - id: check
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # With trusted publishing on, the token stays out of the job entirely.
+          NPM_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN || '' }}
           TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
           PKG: ${{ matrix.package }}
           # The lowest version a release from main (or any ref but release/*) may
@@ -110,7 +114,9 @@ jobs:
         if: steps.check.outputs.publish == 'true'
         working-directory: packages/${{ matrix.package }}
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Empty under trusted publishing: setup-node's .npmrc line (_authToken=${NODE_AUTH_TOKEN})
+          # then has no value, so npm (>= 11.5.1, id-token: write) exchanges the OIDC token instead.
+          NODE_AUTH_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN || '' }}
         run: npm publish --access public --provenance
       - name: Tag
         if: steps.check.outputs.publish == 'true'
