@@ -14,9 +14,7 @@ export interface TextEdit {
 }
 
 export type TocEditResult =
-  | { kind: 'replace' | 'insert'; edit: TextEdit }
-  | { kind: 'unchanged' }
-  | { kind: 'empty' }
+  { kind: 'replace' | 'insert'; edit: TextEdit } | { kind: 'unchanged' } | { kind: 'empty' }
 
 const isHtml = (n: RootContent, re: RegExp) =>
   n.type === 'html' && re.test((n as Html).value.trim())
