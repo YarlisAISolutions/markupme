@@ -4,6 +4,17 @@ All notable changes to the `@markupme/*` packages. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+First stable release of all six `@markupme/*` packages and the VS Code extension (MKP-5). From 1.0.0 on, MarkupMe follows the promise in `docs/api-stability.md`: a minor or patch release never removes or renames a **stable** export, command, flag, exit code, diagnostic code, config key or `SCHEMA_VERSION`, or changes its meaning; that needs a new major version. **Experimental** items (behind the `experimental` subpaths, and `markupme diff` and MarkupMe Studio in `markupme capabilities`) may still change in a minor release. Stable and experimental exports are the same as in 0.2.1, so upgrading from 0.2.x needs no code change. Beyond the dependency updates merged since 0.2.1, there is no code change.
+
+### Changed
+
+- All six `@markupme/*` npm packages are 1.0.0 and pin each other at 1.0.0.
+- `markupme-vscode` is 1.0.0 and bundles the 1.0.0 packages; it now follows the same version as the npm packages.
+- `api/exports.snapshot.json` records major version 1, so the API surface test refuses any removal or rename of a stable item until the next major version.
+- README and the CLI and SDK guides no longer say the packages are not on npm yet; they have been on npm since 0.1.0.
+
 ## [0.2.1] - 2026-12-17
 
 Patch release for all six `@markupme/*` packages. It validates npm trusted publishing (OIDC): `release.yml` publishes without the `NPM_TOKEN` secret when the repository variable `NPM_TRUSTED_PUBLISHING` is `true`. Beyond the fix below and the dependency updates merged since 0.2.0, there is no code change.
