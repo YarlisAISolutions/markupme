@@ -202,6 +202,24 @@ describe('security', () => {
     })
   }
 
+  it('renders malformed HTML without throwing', async () => {
+    // Code units at the edges of the ranges the HTML parser treats differently.
+    const units = [0x00, 0x0b, 0x7f, 0x9f, 0xd800, 0xdbff, 0xdc00, 0xdfff, 0xfdd0, 0xffff]
+    const texts = units.flatMap((a) => units.map((b) => String.fromCharCode(a, b)))
+    for (const text of texts) {
+      for (const source of [
+        `<div>${text}</div>`,
+        `<div title="${text}">x</div>`,
+        `<!-- ${text}`,
+        `<b ${text}`,
+      ]) {
+        for (const sanitize of [true, false]) {
+          await expect(html(source, { sanitize })).resolves.toBeTypeOf('string')
+        }
+      }
+    }
+  })
+
   it('keeps trusted code block output after sanitizing', async () => {
     const out = await html('<script>x</script>\n\n```dot\ndigraph{a}\n```', {
       codeBlocks: [
