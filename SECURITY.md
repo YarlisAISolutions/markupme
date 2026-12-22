@@ -15,9 +15,8 @@ We aim to acknowledge a report within 3 working days and to ship a fix within 30
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x (unreleased) | Yes, once released |
-
-Until the first release is tagged, fixes go to `main`.
+| 1.0.x | Yes |
+| 0.x | No, upgrade to 1.0.x |
 
 ## In scope
 
