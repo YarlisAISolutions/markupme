@@ -126,7 +126,7 @@ In a [Restricted Mode](https://code.visualstudio.com/docs/editor/workspace-trust
 
 ## Privacy
 
-Nothing leaves your machine unless you set `markupme.diagrams.server`. Mermaid, KaTeX and the highlighter ship inside the extension. MarkupMe collects no telemetry.
+MarkupMe sends your documents nowhere unless you set `markupme.diagrams.server`, which sends diagram source to that server. The preview does load remote images that a document links to over HTTPS, so those image hosts see the request. Mermaid, KaTeX and the highlighter ship inside the extension. MarkupMe collects no telemetry.
 
 ## Also on
 
