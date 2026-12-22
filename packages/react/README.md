@@ -98,6 +98,12 @@ Experimental, from `@markupme/react/experimental` (they expose the hast tree, so
 
 Options: `options` (core `ProcessorOptions`), `render` (core `RenderOptions` without `format`), `components`, `processor` (a reusable `createProcessor` result).
 
+## Docs
+
+- [SDK guide](https://github.com/YarlisAISolutions/markupme/blob/main/docs/guide/sdk.md)
+- [Security](https://github.com/YarlisAISolutions/markupme/blob/main/docs/guide/security.md)
+- [API stability](https://github.com/YarlisAISolutions/markupme/blob/main/docs/api-stability.md)
+
 ## License
 
 MIT

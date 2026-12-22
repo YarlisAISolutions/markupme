@@ -1,6 +1,6 @@
 {
   "name": "@markupme/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MarkupMe core: standards-first Markdown (CommonMark + GFM) parsing, a typed document model, safe HTML rendering, Markdown serialization, linting and TOC on unified/remark.",
   "license": "MIT",
   "author": "Yarlis AI Solutions",
