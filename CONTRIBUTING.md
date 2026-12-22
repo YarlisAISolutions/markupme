@@ -74,10 +74,13 @@ The root `package.json` `overrides` force a patched version of a transitive depe
 | -------- | -------- | ------------ | ----------- |
 | `@azure/msal-node` 7.1.2 | [GHSA-xcx6-jx8p-x3h5](https://github.com/advisories/GHSA-xcx6-jx8p-x3h5) (fixed in 7.1.0, no 6.x fix) | `@vscode/vsce` → `@azure/identity` 4.14.0, which declares `^6.0.0` | `@azure/identity` allows `^7` |
 | `katex` 0.19.1 | [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7) (fixed in 0.18.2, no 0.16.x fix) | Mermaid 12.2.0 (`^0.18.0`), deduped here to the 0.19.1 that core, cli, studio and vscode pin directly | Mermaid allows `^0.19` |
+| `minimatch` 11.0.13 | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (fixed in 11.0.8, no 10.x fix) | `@vscode/vsce` 4.1.1, which declares `^10.2.6` | `@vscode/vsce` allows `^11` |
 
 Overrides only apply when this repository is installed. A person who installs a published package gets the ranges its dependencies declare, so a security fix that consumers need must be a direct dependency of the published package, never only an override. That is why core pins `katex` itself and carries in-tree ports of `rehype-katex`, `remark-math` and the `micromark-extension-math` tokenizers (all declare `katex ^0.16.0`; see `packages/core/THIRD-PARTY-NOTICES.md`) since 0.1.1 (MKP-7). CI installs the packed packages into an empty project and fails on any KaTeX older than 0.18.2.
 
 The `@azure/msal-node` override is outside `@azure/identity`'s declared range. `@vscode/vsce` only reaches it for `--azure-credential` publishing, which no test covers and `vscode-publish.yml` does not use (it signs in with `VSCE_PAT`).
+
+The `minimatch` override is outside `@vscode/vsce`'s declared range too. CI covers it: packaging the extension uses it to apply `.vscodeignore`.
 
 `security.yml` runs OSV-Scanner on the dependencies. `release.yml` publishes the npm packages and creates the `.vsix` GitHub release when versions bump, but only while the repository variable `RELEASE_ENABLED` is `true`, and only after its `qa-smoke` job (the markupme-qa suites) passes; do not bump versions in a feature pull request unless you are cutting a release. From any branch but `release/*` it refuses to publish a version below 0.2.0, because `main` carries the experimental-subpath move that breaks 0.1.x consumers; 0.1.x patches are released from `release/0.1.x` (MKP-8).
 
