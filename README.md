@@ -6,9 +6,6 @@ Markdown processing and document engineering: a standards-first engine, one CLI 
 
 MarkupMe turns Markdown files into readable, safe, well-structured documents. Writing docs usually means five or six tools: a renderer, a linter, a formatter, a TOC generator, a diagram tool and a docs site generator, each with its own config. MarkupMe does all of that with one `markupme` command and one config file. It is built on unified/remark (CommonMark + GFM), sanitizes HTML by default, renders Yarlis Blueprint, Graphviz and Mermaid diagrams without a CDN, and says plainly what is built, opt-in and planned. MIT licensed.
 
-> [!NOTE]
-> **Not on npm yet.** The `@markupme/*` packages are published when the first release is tagged. Until then, [install from source](#from-source).
-
 ## Contents
 
 - [Features](#features)
@@ -64,11 +61,11 @@ Status as reported by `markupme capabilities`. Work in progress is listed as pla
 
 ## Install
 
-### From npm (after the first release)
+### From npm
 
 ```bash
 npm i -g @markupme/cli
-markupme --version        # 0.2.1
+markupme --version        # 1.0.0
 ```
 
 ### From source
@@ -100,7 +97,7 @@ next: markupme serve docs
 
 ```console
 $ markupme serve docs
-markupme 0.2.1 serving docs at http://127.0.0.1:4321
+markupme 1.0.0 serving docs at http://127.0.0.1:4321
   playground  http://127.0.0.1:4321/__markupme/playground
   api         http://127.0.0.1:4321/api/health · POST /api/render · POST /api/validate
 ```
@@ -447,7 +444,7 @@ Pick providers with `--diagrams blueprint,graphviz`, or `--diagrams none`. Merma
 
 ```console
 $ curl -s localhost:4321/api/health
-{"status":"ok","name":"markupme","version":"0.2.1"}
+{"status":"ok","name":"markupme","version":"1.0.0"}
 
 $ curl -s localhost:4321/api/render -H 'Content-Type: application/json' \
     -d '{"markdown":"# Hi\n\n> [!TIP]\n> Works"}'
@@ -521,7 +518,7 @@ const page = wrapDocument({ body: result.output, title: result.title, theme: 'au
 | `packages/vscode` | VS Code extension (`markupme-vscode-<version>.vsix`, attached to GitHub releases) | built |
 | `@markupme/react` | `<Markdown>`, `useMarkdown`, `renderToReact` | built |
 
-All six `@markupme/*` npm packages are version 0.2.1, ESM-only, MIT, and publishable on their own.
+All six `@markupme/*` npm packages are version 1.0.0, ESM-only, MIT, and publishable on their own.
 
 ## Security
 

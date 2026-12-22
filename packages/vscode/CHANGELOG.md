@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release, alongside MarkupMe 1.0.0 on npm. The extension bundles `@markupme/core`, `@markupme/diagrams`, `@markupme/highlight` and `@markupme/themes` 1.0.0 (0.2.2 bundled 0.1.0), so the preview, export, table of contents, formatter and diagnostics match the 1.0.0 CLI. Settings and commands are unchanged.
+- An unknown id in `markupme.diagrams.providers`, or `kroki` without `markupme.diagrams.server`, is skipped with a warning in the developer-tools console instead of silently.
+
 ## 0.2.2
 
 - Installs on VS Code 1.82 and later (was 1.95). Older VS Code runs extensions on Node 18, so the extension supplies the Web Crypto global there. CI now runs the end-to-end tests in the oldest supported VS Code and the latest stable.
