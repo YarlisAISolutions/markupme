@@ -16,7 +16,7 @@ Work is tracked in YCadence, not in GitHub issues. Each pull request goes from a
 | markupme #7 to #11 | VS Code extension on the VS Code Marketplace and Open VSX (`vscode-publish.yml`, run by hand) | Published |
 | markupme-qa | SDODS api and ui suites, then the static-site and Studio features | Merged; run by the `qa-smoke` job |
 
-Releases: 0.1.0 and 0.1.1 on 2026-11-03, 0.2.0 on 2026-11-05, 0.2.1 on 2026-12-17, 1.0.0 on 2026-12-22 (see [CHANGELOG](../../CHANGELOG.md)). To release, set every `VERSION` and `package.json` to the new version and merge to `main`; `release.yml` publishes the `@markupme/*` packages in dependency order with provenance, only while the repository variable `RELEASE_ENABLED` is `true` and the `qa-smoke` job passes.
+Releases: 0.1.0 and 0.1.1 on 2026-11-03, 0.2.0 on 2026-11-05, 0.2.1 on 2026-12-17, 1.0.0 and 1.0.1 on 2026-12-22 (see [CHANGELOG](../../CHANGELOG.md)). To release, set every `VERSION` and `package.json` to the new version and merge to `main`; `release.yml` publishes the `@markupme/*` packages in dependency order with provenance, only while the repository variable `RELEASE_ENABLED` is `true` and the `qa-smoke` job passes.
 
 ### CI
 

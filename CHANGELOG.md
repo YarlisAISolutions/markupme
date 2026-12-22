@@ -4,6 +4,18 @@ All notable changes to the `@markupme/*` packages. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-22
+
+Patch release for all six `@markupme/*` packages, so that each npm page has a README and each tarball carries the licence (MKP-17). There is no code change beyond the version strings.
+
+### Fixed
+
+- Every package ships a `README.md` and the MIT `LICENSE` file. In 1.0.0 only `@markupme/react` had a README and none had the licence file. A test now fails when a published package lacks either.
+
+### Changed
+
+- All six `@markupme/*` npm packages are 1.0.1 and pin each other at 1.0.1. The VS Code extension stays 1.0.0.
+
 ## [1.0.0] - 2026-12-22
 
 First stable release of all six `@markupme/*` packages and the VS Code extension (MKP-5). From 1.0.0 on, MarkupMe follows the promise in `docs/api-stability.md`: a minor or patch release never removes or renames a **stable** export, command, flag, exit code, diagnostic code, config key or `SCHEMA_VERSION`, or changes its meaning; that needs a new major version. **Experimental** items (behind the `experimental` subpaths, and `markupme diff` and MarkupMe Studio in `markupme capabilities`) may still change in a minor release. Stable and experimental exports are the same as in 0.2.1, so upgrading from 0.2.x needs no code change. Beyond the dependency updates merged since 0.2.1, there is no code change.

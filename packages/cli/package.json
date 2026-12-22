@@ -1,6 +1,6 @@
 {
   "name": "@markupme/cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "markupme: the MarkupMe command line. Render Markdown to HTML, Markdown, AST or text with diagrams and highlighting, lint, format, build TOCs and static sites, and preview with live reload.",
   "license": "MIT",
   "author": "Yarlis AI Solutions",
@@ -52,10 +52,10 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@markupme/core": "1.0.0",
-    "@markupme/diagrams": "1.0.0",
-    "@markupme/highlight": "1.0.0",
-    "@markupme/themes": "1.0.0",
+    "@markupme/core": "1.0.1",
+    "@markupme/diagrams": "1.0.1",
+    "@markupme/highlight": "1.0.1",
+    "@markupme/themes": "1.0.1",
     "commander": "15.1.0",
     "katex": "0.19.1",
     "mermaid": "12.4.1"

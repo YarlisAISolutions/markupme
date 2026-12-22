@@ -1,6 +1,6 @@
 # SDK guide
 
-The programmatic API of the MarkupMe packages. Signatures match `packages/*/src` on `main` (1.0.0; the experimental exports moved to subpaths in 0.2.0). The examples were run against the built packages.
+The programmatic API of the MarkupMe packages. Signatures match `packages/*/src` on `main` (1.0.1; the experimental exports moved to subpaths in 0.2.0). The examples were run against the built packages.
 
 > [!NOTE]
 > Install the packages from npm (`npm i @markupme/core`), or use them from a checkout of the monorepo (workspace dependencies).

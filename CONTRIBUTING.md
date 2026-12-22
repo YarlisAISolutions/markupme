@@ -62,7 +62,7 @@ Larger changes (a new package, a new dependency with wide reach, a change to the
 
 Every pull request runs `.github/workflows/ci.yml`:
 
-- `test`: the four checks above, `validate examples --strict --check-diagrams`, a determinism diff (render and build twice, `diff -r`) and `npm pack --dry-run` per package.
+- `test`: the four checks above, `validate examples --strict --check-diagrams`, a determinism diff (render and build twice, `diff -r`) and `npm pack --dry-run` per package. `test/package-files.test.ts` (part of `bun run test`) fails when a published package would lack `README.md` or `LICENSE`.
 - `e2e`: starts `markupme serve examples --port 4321` and runs the SDODS api and ui suites from markupme-qa, with a minimum of 15 api and 10 ui scenarios.
 - `gitleaks`: secret scan.
 
