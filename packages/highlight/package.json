@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@markupme/core": "1.0.1",
-    "shiki": "4.6.1"
+    "shiki": "4.7.0"
   },
   "engines": {
     "node": ">=22"
