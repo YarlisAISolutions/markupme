@@ -19,10 +19,10 @@
     "api:update": "UPDATE_API_SNAPSHOT=1 vitest run && biome format --write api/exports.snapshot.json"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "22.20.8",
-    "turbo": "2.11.14",
-    "typescript": "7.0.2",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "overrides": {
