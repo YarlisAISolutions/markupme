@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Updates the bundled dependencies, and bundles the 1.0.1 `@markupme/*` packages. Settings and commands are unchanged.
+
 ## 1.0.0
 
 - First stable release, alongside MarkupMe 1.0.0 on npm. The extension bundles `@markupme/core`, `@markupme/diagrams`, `@markupme/highlight` and `@markupme/themes` 1.0.0 (0.2.2 bundled 0.1.0), so the preview, export, table of contents, formatter and diagnostics match the 1.0.0 CLI. Settings and commands are unchanged.
