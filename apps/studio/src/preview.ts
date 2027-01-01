@@ -66,6 +66,21 @@ function loadMermaid(): Promise<MermaidApi> {
   return mermaidLoader
 }
 
+/** Mermaid gives its SVG `role="img"` but a name only when the source has `accTitle`. */
+function labelMermaid(block: HTMLElement): void {
+  const svg = block.querySelector('svg[role="img"]')
+  if (!svg || svg.getAttribute('aria-label') || svg.getAttribute('aria-labelledby')) return
+  const kind = svg.getAttribute('aria-roledescription') ?? ''
+  svg.setAttribute(
+    'aria-label',
+    kind === 'error'
+      ? 'Mermaid diagram error'
+      : kind
+        ? `Mermaid ${kind} diagram`
+        : 'Mermaid diagram',
+  )
+}
+
 let katexCss: Promise<unknown> | undefined
 
 /** KaTeX styles load with the math switch. */
@@ -195,6 +210,7 @@ export class Preview {
       try {
         await mermaid.parse(el.textContent ?? '')
         await mermaid.run({ nodes: [el] })
+        labelMermaid(el)
         if (this.mermaidCache.size > 100) this.mermaidCache.clear()
         this.mermaidCache.set(key, el.innerHTML)
       } catch (error) {

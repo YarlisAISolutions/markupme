@@ -4,6 +4,10 @@ All notable changes to the `@markupme/*` packages. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- Rendered Mermaid diagrams have an accessible name again. Mermaid 13 gives its SVG `role="img"` with no name unless the source sets `accTitle`, which axe reports as `svg-img-alt` (serious). The page runtime, Studio and the VS Code preview now add an `aria-label` such as "Mermaid flowchart diagram" (or "Mermaid diagram error") when Mermaid did not supply one; an `accTitle` still wins.
+
 ## [1.0.1] - 2026-12-22
 
 Patch release for all six `@markupme/*` packages, so that each npm page has a README and each tarball carries the licence (MKP-17). There is no code change beyond the version strings.

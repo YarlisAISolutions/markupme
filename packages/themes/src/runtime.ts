@@ -43,6 +43,14 @@ export const runtimeScript = `(() => {
     });
     return mermaidReady;
   }
+  function labelMermaid(blocks) {
+    for (const b of blocks) {
+      const svg = b.querySelector('svg[role="img"]');
+      if (!svg || svg.getAttribute('aria-label') || svg.getAttribute('aria-labelledby')) continue;
+      const kind = svg.getAttribute('aria-roledescription') || '';
+      svg.setAttribute('aria-label', kind === 'error' ? 'Mermaid diagram error' : kind ? 'Mermaid ' + kind + ' diagram' : 'Mermaid diagram');
+    }
+  }
   async function renderMermaid(rerender) {
     const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
     if (blocks.length === 0) return;
@@ -54,6 +62,7 @@ export const runtimeScript = `(() => {
       }
       mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: isDark() ? 'dark' : 'default' });
       await mermaid.run({ nodes: blocks, suppressErrors: true });
+      labelMermaid(blocks);
     } catch (err) {
       for (const b of blocks) b.setAttribute('title', String(err && err.message || err));
     }

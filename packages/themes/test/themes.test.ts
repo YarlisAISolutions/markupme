@@ -40,3 +40,46 @@ it('puts Graphviz and Blueprint on a light paper card in both dark modes', () =>
     '.markupme .mm-diagram-graphviz, .markupme .mm-diagram-blueprint { background: var(--mm-diagram-paper); }',
   )
 })
+
+it('gives rendered Mermaid SVGs an accessible name (axe svg-img-alt)', async () => {
+  const svg = (attrs: Record<string, string>) => {
+    const a = new Map(Object.entries(attrs))
+    return {
+      getAttribute: (k: string) => a.get(k) ?? null,
+      setAttribute: (k: string, v: string) => a.set(k, v),
+    }
+  }
+  const svgs = [
+    svg({ role: 'img', 'aria-roledescription': 'flowchart' }),
+    svg({ role: 'img', 'aria-roledescription': 'error' }),
+    svg({ role: 'img', 'aria-labelledby': 'mermaid-2-title' }),
+  ]
+  const blocks = svgs.map((s) => ({
+    dataset: { source: 'graph TD; A-->B' },
+    textContent: '',
+    querySelector: () => s,
+  }))
+  const window: Record<string, unknown> = {
+    mermaid: { initialize: () => {}, run: async () => {} },
+  }
+  const document = {
+    documentElement: { dataset: {} },
+    readyState: 'complete',
+    addEventListener: () => {},
+    querySelectorAll: () => blocks,
+  }
+  const localStorage = { getItem: () => null, setItem: () => {} }
+  const matchMedia = () => ({ matches: false })
+  new Function('window', 'document', 'localStorage', 'matchMedia', runtimeScript)(
+    window,
+    document,
+    localStorage,
+    matchMedia,
+  )
+  await (window.markupme as { renderMermaid: (r: boolean) => Promise<void> }).renderMermaid(false)
+  expect(svgs.map((s) => s.getAttribute('aria-label'))).toEqual([
+    'Mermaid flowchart diagram',
+    'Mermaid diagram error',
+    null,
+  ])
+})
