@@ -63,6 +63,21 @@ function loadMermaid(): Promise<MermaidApi> {
   return mermaidReady
 }
 
+/** Mermaid gives its SVG `role="img"` but a name only when the source has `accTitle`. */
+function labelMermaid(block: HTMLElement): void {
+  const svg = block.querySelector('svg[role="img"]')
+  if (!svg || svg.getAttribute('aria-label') || svg.getAttribute('aria-labelledby')) return
+  const kind = svg.getAttribute('aria-roledescription') ?? ''
+  svg.setAttribute(
+    'aria-label',
+    kind === 'error'
+      ? 'Mermaid diagram error'
+      : kind
+        ? `Mermaid ${kind} diagram`
+        : 'Mermaid diagram',
+  )
+}
+
 async function renderMermaid(rerender: boolean): Promise<void> {
   const blocks = Array.from(article.querySelectorAll<HTMLElement>('pre.mermaid'))
   if (blocks.length === 0) return
@@ -81,6 +96,7 @@ async function renderMermaid(rerender: boolean): Promise<void> {
       theme: isDark() ? 'dark' : 'default',
     })
     await mermaid.run({ nodes: blocks, suppressErrors: true })
+    for (const b of blocks) labelMermaid(b)
   } catch (error) {
     for (const b of blocks) b.title = String((error as Error).message ?? error)
   }
